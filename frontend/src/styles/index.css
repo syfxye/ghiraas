@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/tajawal/500.css';
+@import '@fontsource/tajawal/700.css';
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
+@import '@fontsource/amiri-quran/400.css';
+@import '@fontsource/noto-naskh-arabic/400.css';
+@import '@fontsource/noto-naskh-arabic/600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+  --font-display: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+  --font-naskh: 'Noto Naskh Arabic', 'Amiri', serif;
+  --font-dhikr: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
+
+  --color-emerald-deep: #103d32;
+  --color-forest: #174d3d;
+  --color-emerald: #27ae7a;
+  --color-mint: #a8dcc1;
+  --color-gold: #d4b477;
+  --color-ivory: #f8f5ea;
+  --color-midnight: #091f22;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold-ink: var(--gold-ink);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.4rem;
+  --radius-3xl: 2rem;
+
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-drift: drift 60s linear infinite;
+  --animate-rise: rise 1.4s ease-out forwards;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+@keyframes drift {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(110%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --bg: #f8f5ea;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(16, 61, 50, 0.05);
+  --line: rgba(16, 61, 50, 0.12);
+  --ink: #0f2a25;
+  --ink-soft: #3f5a53;
+  --ink-faint: #6f8580;
+  --accent: #1f8f64;
+  --accent-ink: #ffffff;
+  --gold-ink: #8a6a2b;
+  --glass-blur: 18px;
+  --sky-a: #fdf7e6;
+  --sky-b: #e6f1e9;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #091f22;
+  --surface: rgba(16, 61, 50, 0.38);
+  --surface-2: rgba(168, 220, 193, 0.06);
+  --line: rgba(168, 220, 193, 0.13);
+  --ink: #f3efe2;
+  --ink-soft: #b9cfc6;
+  --ink-faint: #7f9a92;
+  --accent: #27ae7a;
+  --accent-ink: #061513;
+  --gold-ink: #d4b477;
+  --sky-a: #0c2a2b;
+  --sky-b: #091f22;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Fluid type scale controlled by the user's font preference */
+:root { --user-scale: 1; }
+.scale-text { font-size: calc(1rem * var(--user-scale)); }
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border: 1px solid var(--line);
+}
+
+.dhikr-text {
+  font-family: var(--font-dhikr);
+  line-height: 2.1;
+  font-feature-settings: 'calt', 'liga';
+}
+
+.quran-text {
+  font-family: var(--font-quran);
+  line-height: 2.45;
+  word-spacing: 0.06em;
+}
+
+.ayah-num {
+  font-family: var(--font-quran);
+  color: var(--gold-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  margin-inline: 0.2em;
+  font-size: 0.8em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--gold-ink) 50%, transparent);
+}
+
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D4B477' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M40 4 L49 22 L68 14 L60 33 L76 40 L60 47 L68 66 L49 58 L40 76 L31 58 L12 66 L20 47 L4 40 L20 33 L12 14 L31 22 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+/* grid/flex children must not be widened by wide content (heatmaps, long Arabic lines) on phones */
+.grid > * { min-width: 0; }
+html, body { overflow-x: clip; }
+
+.tap-zone { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+.motion-off *, .motion-off *::before, .motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .glass { background: #fff; backdrop-filter: none; border-color: #ccc; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

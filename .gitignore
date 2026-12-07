@@ -1,0 +1,30 @@
+# dependencies and build output
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# backend
+backend/vendor/
+backend/.env
+backend/storage/*.key
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local Claude/editor launch configs
+.claude/
+**/.claude/
